@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rent details</title>
+</head>
+   <h1>Rent Details</h1>
+<body>
+    <form method="post">
+    {% csrf_token %}
+      <table border="1">
+        <tr>
+            <td>From Date</td>
+            <td><input type="date" name="from_date" id="from_date"></td>
+        </tr>
+
+        <tr>
+            <td>To Date</td>
+            <td><input type="date" name="to_date" id="to_date" onchange="getAmount()"></td>
+        </tr>
+        <tr>
+            <td>Amount</td>
+            <td><input type="text" name="txtamount" id="txtamount" readonly></td>
+            <input type="hidden" name="txtamountperday" value="{{amount}}" id="txtamountperday">
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center"><input type="submit" name="btnsubmit" value="submit"></td>
+      </table>
+    </form>
+</body>
+</html>
+<script>
+    function getAmount() {
+        var amount = document.getElementById("txtamountperday").value
+        var fdate = document.getElementById("from_date").value
+        var tdate = document.getElementById("to_date").value
+
+        var diff = tdate - fdate
+        var startDate = new Date(fdate);
+        var endDate = new Date(tdate);
+        var diffInMilliseconds = endDate - startDate;
+        var diffInDays = diffInMilliseconds / (1000 * 3600 * 24);
+        var total = diffInDays * amount
+        document.getElementById("txtamount").value = total
+        
+    }
+</script>
